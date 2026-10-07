@@ -29,6 +29,6 @@ fallback, a schema bigger than the code, a missing transaction boundary.
 Questions to force depth (answer them in the review):
 - Walk one employee through calculate → approve → process. Which reads happen *outside* the transaction that the writes are in?
 - What does the outbox worker do with an event whose first attempt failed?
-- The README says bank details are encrypted. Where would you check that?
+- The implementation plan (`docs/improved-implementation-plan.md`) lists field encryption as a safeguard, and `employee.service.js` decrypts a bank-account field. Is anything actually encrypted? Where would you check?
 
 Then fill in `COMPARE.md` against `training/_answers/review.md`.

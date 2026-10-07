@@ -3,7 +3,7 @@
 Velocity Grid is an AI-generated Employer-of-Record SaaS (Next.js 16 in plain JS, Prisma/Postgres) with **no tests**. This pack treats it as a
 **legacy rescue**: pin current behaviour with characterization tests, review it blind, then work two incidents that plain JS and missing tests let ship.
 
-**Spoilers:** `fable/` and `docs/` are an earlier finished review. Don't read them until you've finished `review/EXERCISE.md`. `_answers/` is sealed.
+**Spoilers:** `fable/` and `docs/` are an earlier finished review (since extended; see the last section of `_answers/review.md`). Don't read them until you've finished `review/EXERCISE.md`; that includes `docs/file-explanations/`, whose per-file notes name most of the defects. `_answers/` is sealed.
 
 ## Suggested order (≈ 9-10 h)
 | # | What | File | Time |
@@ -22,6 +22,17 @@ Do step 2 before step 3: your own suite should catch INC-001. That's the proof i
 
 Check each one out in a worktree (`git worktree add ../vg-inc-001 training/incidents/001-completed-run-no-payslips`), never on your main checkout.
 
+**If the branches are missing.** In a fresh clone of `elirc/vg`, `origin` has only `main`, and the baseline `99bb8b2` is not in its history
+(the pack was written against a local repository that was later re-imported). You can still do both incidents: each brief shows the
+complete diff of the bad PR. Recreate it yourself:
+
+```bash
+git worktree add -b training/incidents/001-completed-run-no-payslips ../vg-inc-001 main
+# apply the diff from incidents/001-completed-run-no-payslips.md to src/services/payroll.service.js by hand, then commit
+```
+
+The line numbers in the briefs and answers match `main` as it is in this clone.
+
 ## Layout
 ```
 harness/     vitest + throwaway-Postgres harness (no package.json change), your test skeleton
@@ -32,7 +43,8 @@ _answers/    review.md (23 findings), characterization/ (reference suite), incid
 ```
 
 ## Central concepts (linked, not repeated)
-The pages live in `Desktop\opusorganize\apprenticeship\curriculum\`:
+The pages live outside this repository, in the author's `Desktop\opusorganize\apprenticeship\curriculum\` (the relative links in the briefs
+only resolve on that machine). Without them, the topic names below are enough to search for:
 - 04 characterization tests
 - 05 verify before trust
 - 03 concurrency races

@@ -24,7 +24,7 @@ and marks the run `COMPLETED` (`payroll.service.js:587-631`).
 or `PARTIALLY_PAID`, not `COMPLETED`. Silent success on an empty set is the real amplifier.
 
 ## Diagnostic path a senior takes
-1. **Rule out VG-212.** The 500s have happened on every payroll call since launch (BigInt in `NextResponse.json`, `src/lib/api.js:55`),
+1. **Rule out VG-212.** The 500s have happened on every payroll call since launch (BigInt in `NextResponse.json`, `src/lib/api.js:56`),
    and December worked. They are after-commit serialization errors, so they can't change data. Noise, not cause.
 2. **Follow the state, not the logs.** Run is `COMPLETED`, items are `CALCULATED`. Items never became `APPROVED`, so the approve step is
    broken, and process did exactly what its WHERE clause says.

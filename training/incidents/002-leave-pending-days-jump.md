@@ -1,6 +1,7 @@
 # INC-002: "My pending leave says 32 days and I only asked for 2"
 
 **Branch:** `training/incidents/002-leave-pending-days-jump` (check it out in a worktree; don't switch main)
+(If the branch is not in your clone, create it from `main` and apply the diff shown under "Changes deployed" / "Deployed" below; see `training/README.md`.)
 **Severity:** SEV-2. **Reported:** Tue 2026-03-10, 4 tickets in 2 hours from 2 orgs.
 
 ## Symptom (tickets, paraphrased)

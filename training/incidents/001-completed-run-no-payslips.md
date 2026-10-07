@@ -1,6 +1,7 @@
 # INC-001: January payroll shows COMPLETED, but nobody got a payslip
 
 **Branch:** `training/incidents/001-completed-run-no-payslips` (check it out in a worktree; don't switch main)
+(If the branch is not in your clone, create it from `main` and apply the diff shown under "Changes deployed" / "Deployed" below; see `training/README.md`.)
 **Severity:** SEV-1 (payroll). **Reported:** Fri 2026-01-30 16:40, by Char Co's HR lead through support.
 
 ## Symptom (as support passed it on)

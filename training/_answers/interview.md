@@ -1,7 +1,7 @@
 # SEALED: model answers to interview/TECHNICAL_QUESTIONS.md
 
 1. **BigInt 500.** The service returns a Prisma row with BigInt columns (`totalGrossMinor`, …). `withRoute` calls `NextResponse.json({ok, data})`
-   (`src/lib/api.js:55`), and `JSON.stringify` throws `TypeError: Do not know how to serialize a BigInt`. The throw lands in the same try/catch,
+   (`src/lib/api.js:56`), and `JSON.stringify` throws `TypeError: Do not know how to serialize a BigInt`. The throw lands in the same try/catch,
    so `toErrorResponse` returns 500 after the transaction has committed. Convert at **one** boundary: either DTO mappers in the service layer
    (minor units as strings) or a replacer in `withRoute`. DTOs are better because they also stop over-exposing columns. Pinned in the
    characterization suite (`JSON.stringify(result)` throws).
@@ -18,8 +18,9 @@
    still goes to PENDING_APPROVAL. Fix: drop `isCurrent` as stored truth and query effective-dated history
    (`effectiveDate <= periodEnd ORDER BY effectiveDate DESC LIMIT 1`), with a unique `(employeeId, effectiveDate)`. That's a bitemporal-lite model.
 5. `+` is overloaded: if either operand's `valueOf()` gives a string, it concatenates, and `Decimal.valueOf()` returns a string. `-` is numeric only,
-   so it coerces. Other risky spots: `decideLeaveRequest` (currently shielded by `toDecimal`), any `Decimal` in `report.service.js` totals,
-   and `accrualRate`/`carryOverLimitDays` if accrual is ever built. TS or `Decimal.plus()` prevents it.
+   so it coerces. Other risky spots: `decideLeaveRequest` (currently shielded by `toDecimal`), the `/leave` page's `totalDays` and `accrualRate` props,
+   and `accrualRate`/`carryOverLimitDays` if accrual is ever built. (`report.service.js` sums `BigInt` totals with `Number(...)`,
+   a different trap: silent precision loss above 2^53.) TS or `Decimal.plus()` prevents it.
 6. **Which runs:** `loadYtd` counts `CALCULATED` items (`payroll.service.js:114-116`), so unapproved or abandoned runs count, and so do
    re-calculated drafts in other runs of the same year. **Time:** `new Date(periodStart.getFullYear(), 0, 1)` uses the server's local time zone.
    West of UTC, a 1 January UTC period start is still the previous year, so the window covers all of last year. Use UTC (`Date.UTC(y,0,1)` with `getUTCFullYear`).
